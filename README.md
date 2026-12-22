@@ -44,3 +44,12 @@ Skrypt usuwa znaki nowej linii, więc każda linia kodu JS musi kończyć się �
 ## Bezpieczeństwo
 
 Ładowarka uruchomi każdy kod HTML dopisany do linku, w domenie `husk007.github.io`. Dla gier jest to nieszkodliwe, ale w tej domenie nie warto trzymać niczego wrażliwego.
+
+---
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/husk/husk-lockup-light.svg">
+  <img src="brand/husk/husk-lockup-dark.svg" alt="huSk" width="120">
+</picture>
+
+Zrobione przez **huSk**
