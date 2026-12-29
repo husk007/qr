@@ -1,7 +1,10 @@
 <!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Gry w kodach QR</title>
+<script async src="https://husk-labs.com/assets/tag.js"></script>
 <script>
-document.documentElement.hidden=true;onhashchange=()=>location.reload();
-(async()=>{let h=location.hash.slice(1);if(!h){document.documentElement.hidden=false;return}
+document.documentElement.hidden=true;
+// reklamy Google dopisują do adresu własne znaczniki po #, to nie są gry
+const reklama=h=>/^goog(le)?_/.test(h);onhashchange=()=>{if(!reklama(location.hash.slice(1)))location.reload()};
+(async()=>{let h=location.hash.slice(1);if(!h||reklama(h)){document.documentElement.hidden=false;return}
 try{let b=Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 let t=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
 document.open();document.write(t);document.close()}catch(e){document.documentElement.hidden=false;document.body.prepend('Nie udało się uruchomić gry: '+e)}})();
